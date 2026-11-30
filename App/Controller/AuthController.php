@@ -8,7 +8,8 @@ class AuthController {
     public function login() {
 
         // 1. Mengambil data JSON dari request
-        $data = json_decode(file_get_contents("php://input"), true);
+        $data = json_decode(file_get_contents("php://input"), true); 
+       
 
         $email = $data['email'] ?? '';
         $password = $data['password'] ?? '';
@@ -47,8 +48,8 @@ class AuthController {
 public function register() {
 
         // 1. Mengambil data JSON
-        $data = json_decode(file_get_contents("php://input"), true);
-
+        // $data = json_decode(file_get_contents("php://input"), true);
+        $data = $_POST;
         if (!is_array($data)) {
             return [
                 'success' => false,
