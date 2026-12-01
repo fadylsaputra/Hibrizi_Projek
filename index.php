@@ -13,7 +13,8 @@ $method = $_SERVER['REQUEST_METHOD'];
 switch ($action) {
 
     case 'beranda':
-        $viewController->beranda();
+        
+       $viewController->beranda();
         break;
 
     case 'login':
