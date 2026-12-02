@@ -41,6 +41,10 @@
         <!-- Menampilkan opsi login atau logout berdasarkan status login pengguna -->
         <?php if (isset($_SESSION['user'])): ?>
 
+            <?php if (($_SESSION['user']['role'] ?? '') === 'admin'): ?>
+                <a href="index.php?action=dashboard">Dashboard</a>
+            <?php endif; ?>
+
             <span>
                 Halo, <?= htmlspecialchars($_SESSION['user']['name']) ?>
             </span>

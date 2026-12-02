@@ -10,13 +10,51 @@ $authController = new AuthController();
 $action = $_GET['action'] ?? 'index';
 $method = $_SERVER['REQUEST_METHOD'];
 
+// Route yang hanya boleh diakses admin
+$adminActions = [
+    'dashboard',
+    'products-admin', 'create-product', 'store-product',
+    'edit-product', 'update-product', 'delete-product',
+    'banners', 'create-banner', 'store-banner',
+    'edit-banner', 'update-banner', 'delete-banner'
+];
+
+if (in_array($action, $adminActions, true)) {
+
+    if (!isset($_SESSION['user'])) {
+        header('Location: index.php?action=login');
+        exit;
+    }
+
+    if (($_SESSION['user']['role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        exit("Akses ditolak. Halaman ini khusus admin.");
+    }
+}
+
 switch ($action) {
 
+
+    // Public routes
+
+    case 'index':
     case 'beranda':
         
        $viewController->beranda();
         break;
 
+    case 'iphone':
+    case 'android':
+        $viewController->category($action);
+        break;
+
+    case 'detail-produk':
+        $viewController->detailProduk();
+        break;
+
+
+
+    // User authentication routes
     case 'login':
         if ($method === 'GET') {
             $viewController->login();
@@ -43,6 +81,8 @@ switch ($action) {
         }
 
     break;
+
+
     case 'authenticate':
         if ($method === 'POST') {
 
@@ -51,6 +91,7 @@ switch ($action) {
 
             // Jika login berhasil, simpan data user ke session
             if ($result['success']) {
+            session_regenerate_id(true);
             $_SESSION['user'] = $result['user'];
         }
 
@@ -129,6 +170,141 @@ switch ($action) {
     }
 
     break;
+
+
+
+
+
+    // Admin routes
+
+    case 'dashboard':
+        $viewController->dashboard();
+        break;
+
+    case 'products-admin':
+        if ($method === 'GET') {
+            $viewController->products();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+        break;
+
+    case 'create-product':
+
+        if ($method === 'GET') {
+            $viewController->createProduct();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+
+    case 'store-product':
+
+        if ($method === 'POST') {
+            $viewController->storeProduct();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+
+    case 'edit-product':
+
+        if ($method === 'GET') {
+            $viewController->editProduct();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+
+    case 'update-product':
+         if ($method === 'POST') {
+             $viewController->updateProduct();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+        
+
+    case 'delete-product':
+
+        if ($method === 'POST') {
+            $viewController->deleteProduct();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+
+        // banner Admin routes
+
+    case 'banners':
+
+        if ($method === 'GET') {
+            $viewController->banners();
+        }
+
+        break;
+
+    case 'create-banner':
+
+        if ($method === 'GET') {
+            $viewController->createBanner();
+        }
+
+        break;
+
+    case 'store-banner':
+
+        if ($method === 'POST') {
+            $viewController->storeBanner();
+        }
+
+        break;
+
+    case 'edit-banner':
+
+        if ($method === 'GET') {
+            $viewController->editBanner();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+
+    case 'update-banner':
+
+        if ($method === 'POST') {
+            $viewController->updateBanner();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+
+    case 'delete-banner':
+
+        if ($method === 'POST') {
+            $viewController->deleteBanner();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+
+        
 
     default:
         http_response_code(404);

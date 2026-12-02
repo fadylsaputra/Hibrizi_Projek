@@ -39,7 +39,9 @@ class AuthController {
             'user' => [
                 'id' => $user['id'],
                 'name' => $user['nama'],
-                'email' => $user['email']
+                'email' => $user['email'],
+                // Kolom role opsional; default pelanggan jika belum ada di tabel users
+                'role' => $user['role'] ?? 'pelanggan'
             ]
         ];
     }
@@ -161,6 +163,11 @@ public function register() {
                 'message' => 'Terjadi kesalahan pada database'
             ];
         }
+    }
+
+
+    public function test() {
+        
     }
 
     
