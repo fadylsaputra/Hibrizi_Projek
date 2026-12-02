@@ -18,4 +18,88 @@ class Product {
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getProductById($id) {
+
+        $query = "SELECT * FROM products WHERE id = :id";
+
+        $stmt = $this->conn->prepare($query);
+
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function deleteProduct($id) {
+
+        $query = "DELETE FROM products WHERE id = :id";
+
+        $stmt = $this->conn->prepare($query);
+
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+
+        return $stmt->execute();
+    }
+
+    public function createProduct($data) {
+
+        $query = "INSERT INTO products
+                (nama_produk, merek, harga, stok, kondisi, warna, ram, memori_internal, deskripsi, foto)
+                VALUES
+                (:nama_produk, :merek, :harga, :stok, :kondisi, :warna, :ram, :memori_internal, :deskripsi, :foto)";
+
+        $stmt = $this->conn->prepare($query);
+
+        return $stmt->execute([
+            ':nama_produk' => $data['nama_produk'],
+            ':merek' => $data['merek'],
+            ':harga' => $data['harga'],
+            ':stok' => $data['stok'],
+            ':kondisi' => $data['kondisi'],
+            ':warna' => $data['warna'],
+            ':ram' => $data['ram'],
+            ':memori_internal' => $data['memori_internal'],
+            ':deskripsi' => $data['deskripsi'],
+            ':foto' => $data['foto']
+        ]);
+    }
+
+    public function updateProduct($id, $data) {
+
+        $query = "UPDATE products SET
+                nama_produk = :nama_produk,
+                merek = :merek,
+                harga = :harga,
+                stok = :stok,
+                kondisi = :kondisi,
+                warna = :warna,
+                ram = :ram,
+                memori_internal = :memori_internal,
+                deskripsi = :deskripsi,
+                foto = :foto
+                WHERE id = :id";
+
+        $stmt = $this->conn->prepare($query);
+
+        return $stmt->execute([
+            ':nama_produk' => $data['nama_produk'],
+            ':merek' => $data['merek'],
+            ':harga' => $data['harga'],
+            ':stok' => $data['stok'],
+            ':kondisi' => $data['kondisi'],
+            ':warna' => $data['warna'],
+            ':ram' => $data['ram'],
+            ':memori_internal' => $data['memori_internal'],
+            ':deskripsi' => $data['deskripsi'],
+            ':foto' => $data['foto'],
+            ':id' => $id
+        ]);
+    }
+
+    
+
+
+
 }

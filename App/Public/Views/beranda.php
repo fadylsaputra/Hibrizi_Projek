@@ -71,22 +71,83 @@
 
     .banner-container {
     padding: 20px 40px;
+}
+
+.banner-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #171923;
+    color: white;
+    min-height: 280px;
+    border-radius: 15px;
+    overflow: hidden;
+    padding: 30px 40px;
+    gap: 20px;
+}
+
+.banner-content {
+    flex: 1;
+}
+
+.banner-label {
+    color: #facc15;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.banner-content h2 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.banner-content p {
+    color: #ddd;
+    line-height: 1.6;
+}
+
+.banner-button {
+    display: inline-block;
+    background: white;
+    color: #171923;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.banner-image {
+    flex: 1;
+    height: 230px;
+}
+
+.banner-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .banner-container {
+        padding: 15px;
     }
 
     .banner-card {
-        width: 100%;
-        height: 280px;
-        overflow: hidden;
-        border-radius: 15px;
-        position: relative;
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
     }
 
-    .banner-card img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
+    .banner-content h2 {
+        font-size: 23px;
     }
+
+    .banner-image {
+        width: 100%;
+        height: 180px;
+    }
+}
 </style>
 
 </head>
@@ -97,18 +158,47 @@
 
     <?php foreach ($banners as $banner): ?>
 
-            <div class="banner-card">
-                    
-                <img
-                    src="App/Public/Uploads/banner/<?= htmlspecialchars($banner['gambar']) ?>"
-                    alt="<?= htmlspecialchars($banner['judul']) ?>"
-                >
+            <div class="banner-container">
 
-                <h2><?= htmlspecialchars($banner['judul']) ?></h2>
+    <?php foreach ($banners as $banner): ?>
 
-                <p><?= htmlspecialchars($banner['deskripsi'] ?? '') ?></p>
+        <div class="banner-card">
+
+            <div class="banner-content">
+
+                <span class="banner-label">
+                    <?= htmlspecialchars($banner['jenis']) ?>
+                </span>
+
+                <h2>
+                    <?= htmlspecialchars($banner['judul']) ?>
+                </h2>
+
+                <p>
+                    <?= htmlspecialchars($banner['deskripsi'] ?? '') ?>
+                </p>
+
+                <?php if (!empty($banner['link'])): ?>
+                    <a href="<?= htmlspecialchars($banner['link']) ?>"
+                       class="banner-button">
+                        Lihat Produk
+                    </a>
+                <?php endif; ?>
 
             </div>
+
+            <div class="banner-image">
+                <img
+                    src="App/Public/Uploads/Banner/<?= htmlspecialchars($banner['gambar']) ?>"
+                    alt="<?= htmlspecialchars($banner['judul']) ?>"
+                >
+            </div>
+
+        </div>
+
+    <?php endforeach; ?>
+
+</div>
 
         <?php endforeach; ?>
 

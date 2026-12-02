@@ -163,6 +163,11 @@ public function register() {
         }
     }
 
+
+    public function test() {
+        
+    }
+
     
 }
     

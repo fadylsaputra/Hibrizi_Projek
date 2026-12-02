@@ -12,11 +12,17 @@ $method = $_SERVER['REQUEST_METHOD'];
 
 switch ($action) {
 
+
+    // Public routes
+
     case 'beranda':
         
        $viewController->beranda();
         break;
 
+
+
+    // User authentication routes
     case 'login':
         if ($method === 'GET') {
             $viewController->login();
@@ -43,6 +49,8 @@ switch ($action) {
         }
 
     break;
+
+
     case 'authenticate':
         if ($method === 'POST') {
 
@@ -129,6 +137,104 @@ switch ($action) {
     }
 
     break;
+
+
+
+
+
+    // Admin routes
+
+    case 'products-admin':
+        if ($method === 'GET') {
+            $viewController->products();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+        break;
+
+    case 'create-product':
+
+        if ($method === 'GET') {
+            $viewController->createProduct();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+
+    case 'store-product':
+
+        if ($method === 'POST') {
+            $viewController->storeProduct();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+
+    case 'edit-product':
+
+        if ($method === 'GET') {
+            $viewController->editProduct();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+
+    case 'update-product':
+         if ($method === 'POST') {
+             $viewController->updateProduct();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+        
+
+    case 'delete-product':
+
+        if ($method === 'POST') {
+            $viewController->deleteProduct();
+        } else {
+            http_response_code(405);
+            echo "Method Not Allowed";
+        }
+
+        break;
+
+        // banner Admin routes
+
+    case 'banners':
+
+        if ($method === 'GET') {
+            $viewController->banners();
+        }
+
+        break;
+
+    case 'create-banner':
+
+        if ($method === 'GET') {
+            $viewController->createBanner();
+        }
+
+        break;
+
+    case 'store-banner':
+
+        if ($method === 'POST') {
+            $viewController->storeBanner();
+        }
+
+        break;
+
+        
 
     default:
         http_response_code(404);
